@@ -7,10 +7,10 @@ UE_DEFINE_GAMEPLAY_TAG(TAG_State_Dead, "State.Dead");
 
 UE_DEFINE_GAMEPLAY_TAG(TAG_Event_HitWindow_Open, "Event.HitWindow.Open");
 UE_DEFINE_GAMEPLAY_TAG(TAG_Event_HitWindow_Close, "Event.HitWindow.Close");
-UE_DEFINE_GAMEPLAY_TAG(TAG_Event_CancelWindow_Open, "Event.HitWindow.Open");
-UE_DEFINE_GAMEPLAY_TAG(TAG_Event_CancelWindow_Close, "Event.HitWindow.Close");
-UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Open, "Event.HitWindow.Open");
-UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Close, "Event.HitWindow.Close");
+UE_DEFINE_GAMEPLAY_TAG(TAG_Event_CancelWindow_Open, "Event.CancelWindow.Open");
+UE_DEFINE_GAMEPLAY_TAG(TAG_Event_CancelWindow_Close, "Event.CancelWindow.Close");
+UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Open, "Event.IFrames.Open");
+UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Close, "Event.IFrames.Close");
 
 UE_DEFINE_GAMEPLAY_TAG(TAG_Data_Damage_Multiplier, "Data.Damage.Multiplier");
 UE_DEFINE_GAMEPLAY_TAG(TAG_Data_Cost_Stamina, "Data.Cost.Stamina");
