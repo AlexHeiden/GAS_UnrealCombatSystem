@@ -24,6 +24,11 @@ void UAnimNotifyState_EventWindow::NotifyBegin(USkeletalMeshComponent* MeshComp,
 	FGameplayEventData EventData;
 	EventData.EventTag = OpenEventTag;
 	EventData.Instigator = Owner;
+	UE_LOG(LogTemp, Display,
+	TEXT("[GAS Event] %s -> %s | Tag: %s"),
+		*GetClass()->GetName(),
+		*GetNameSafe(Owner),
+		*OpenEventTag.ToString());
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Owner, OpenEventTag, EventData);
 }
 
@@ -43,6 +48,11 @@ void UAnimNotifyState_EventWindow::NotifyEnd(USkeletalMeshComponent* MeshComp, U
 		UE_LOG(LogTemp, Warning, TEXT("%s: OpenEventTag or CloseEventTag is not set"), *GetClass()->GetName());
 		return;
 	}
-	
+
+	UE_LOG(LogTemp, Display,
+	TEXT("[GAS Event] %s -> %s | Tag: %s"),
+		*GetClass()->GetName(),
+		*GetNameSafe(Owner),
+		*CloseEventTag.ToString());
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Owner, CloseEventTag, FGameplayEventData());
 }
