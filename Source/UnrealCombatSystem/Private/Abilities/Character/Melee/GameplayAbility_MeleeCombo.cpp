@@ -21,7 +21,7 @@ void UGameplayAbility_MeleeCombo::ActivateAbility(const FGameplayAbilitySpecHand
 		TAG_Event_CancelWindow_Open,
 		nullptr,
 		false,
-		false
+		true
 	);
 	if (!WaitCancelWindowOpenTask)
 	{
@@ -38,7 +38,7 @@ void UGameplayAbility_MeleeCombo::ActivateAbility(const FGameplayAbilitySpecHand
 		TAG_Event_CancelWindow_Close,
 		nullptr,
 		false,
-		false
+		true
 	);
 	if (!WaitCancelWindowCloseTask)
 	{

@@ -60,7 +60,7 @@ void UGameplayAbility_Dodge::ActivateAbility(const FGameplayAbilitySpecHandle Ha
 		TAG_Event_IFrames_Open,
 		nullptr,
 		false,
-		false);
+		true);
 	if (!WaitIFramesOpenWindowTask)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("%s: WaitIFramesOpenWindowTask failed to be created"), *GetClass()->GetName());
@@ -76,7 +76,7 @@ void UGameplayAbility_Dodge::ActivateAbility(const FGameplayAbilitySpecHandle Ha
 		TAG_Event_IFrames_Close,
 		nullptr,
 		false,
-		false);
+		true);
 	if (!WaitIframesCloseWindowTask)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("%s: WaitIFramesCloseWindowTask failed to be created"), *GetClass()->GetName());

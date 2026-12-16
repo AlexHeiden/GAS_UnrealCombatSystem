@@ -45,7 +45,7 @@ void UGameplayAbility_MeleeAttack::ActivateAbility(const FGameplayAbilitySpecHan
 		TAG_Event_HitWindow_Open,
 		nullptr,
 		false,
-		false
+		true
 	);
 	if (!WaitHitWindowOpenTask)
 	{
@@ -62,7 +62,7 @@ void UGameplayAbility_MeleeAttack::ActivateAbility(const FGameplayAbilitySpecHan
 		TAG_Event_HitWindow_Close,
 		nullptr,
 		false,
-		false
+		true
 		);
 	if (!WaitHitWindowCloseTask)
 	{
