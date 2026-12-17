@@ -46,5 +46,10 @@ void UPoiseAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallb
 		float ClampedDamage = FMath::Max(GetIncomingPoiseDamage(), 0.f);
 		SetPoise(FMath::Clamp(GetPoise() - ClampedDamage, 0.f, GetMaxPoise()));
 		SetIncomingPoiseDamage(0.f);
+
+		if (GetPoise() <= 0.f)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("Event.Poise.Broken sent"));
+		}
 	}
 }
