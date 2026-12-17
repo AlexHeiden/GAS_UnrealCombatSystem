@@ -11,6 +11,7 @@ ABaseCharacter::ABaseCharacter()
 	HealthAttributeSet = CreateDefaultSubobject<UHealthAttributeSet>(TEXT("HealthAttributeSet"));
 	StaminaAttributeSet = CreateDefaultSubobject<UStaminaAttributeSet>(TEXT("StaminaAttributeSet"));
 	AttackAttributeSet = CreateDefaultSubobject<UAttackAttributeSet>(TEXT("AttackAttributeSet"));
+	PoiseAttributeSet = CreateDefaultSubobject<UPoiseAttributeSet>(TEXT("PoiseAttributeSet"));
 	
 	RightFistTraceComponent = CreateDefaultSubobject<UMeleeTraceComponent>(TEXT("RightFistTraceComponent"));
 	LeftFistTraceComponent = CreateDefaultSubobject<UMeleeTraceComponent>(TEXT("LeftFistTraceComponent"));

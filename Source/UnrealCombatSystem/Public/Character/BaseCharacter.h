@@ -6,6 +6,7 @@
 #include "AbilitySystemComponent.h"
 #include "AttributeSets/AttackAttributeSet.h"
 #include "AttributeSets/HealthAttributeSet.h"
+#include "AttributeSets/PoiseAttributeSet.h"
 #include "AttributeSets/StaminaAttributeSet.h"
 #include "Components/MeleeTraceComponent.h"
 #include "Input/InputActionConfig.h"
@@ -53,6 +54,8 @@ protected:
 	TObjectPtr<UStaminaAttributeSet> StaminaAttributeSet;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Abilities")
 	TObjectPtr<UAttackAttributeSet> AttackAttributeSet;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Abilities")
+	TObjectPtr<UPoiseAttributeSet> PoiseAttributeSet;
 
 	void GiveDefaultAbilities();
 	void ApplyDefaultEffects();
