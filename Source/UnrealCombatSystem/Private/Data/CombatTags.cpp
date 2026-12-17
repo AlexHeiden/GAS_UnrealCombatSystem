@@ -4,6 +4,7 @@ UE_DEFINE_GAMEPLAY_TAG_COMMENT(TAG_State_Invulnerability, "State.Invulnerability
 	"Target ignores damage while this tag is present");
 UE_DEFINE_GAMEPLAY_TAG(TAG_State_CancelWindow_Open, "State.CancelWindow.Open");
 UE_DEFINE_GAMEPLAY_TAG(TAG_State_Dead, "State.Dead");
+UE_DEFINE_GAMEPLAY_TAG(TAG_State_Staggered, "State.Staggered");
 
 UE_DEFINE_GAMEPLAY_TAG(TAG_Event_HitWindow_Open, "Event.HitWindow.Open");
 UE_DEFINE_GAMEPLAY_TAG(TAG_Event_HitWindow_Close, "Event.HitWindow.Close");
