@@ -26,6 +26,11 @@ void UGameplayAbility_MeleeAttack::ActivateAbility(const FGameplayAbilitySpecHan
 		return;
 	}
 
+	if (!PoiseDamageEffectClass)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("%s: PoiseDamageEffectClass not set"), *GetClass()->GetName());
+	}
+
 	if (!AttackData || !AttackData->Montage || !AttackData->HitSourceTag.IsValid())
 	{
 		UE_LOG(LogTemp, Warning, TEXT("%s: AttackData is invalid"), *GetClass()->GetName());
@@ -188,13 +193,25 @@ void UGameplayAbility_MeleeAttack::StartHitTrace()
 		DamageEffectClass, GetAbilityLevel(), ContextHandle);
 	if (!DamageSpecHandle.IsValid())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("%s: Failed to create GameplayEffectSpec"), *GetClass()->GetName());
+		UE_LOG(LogTemp, Warning, TEXT("%s: Failed to create GameplayEffectSpec for Damage"), *GetClass()->GetName());
 		return;
 	}
 
 	DamageSpecHandle.Data->SetSetByCallerMagnitude(TAG_Data_Damage_Multiplier, AttackData->DamageMultiplier);
-	DamageSpecHandle.Data->SetSetByCallerMagnitude(TAG_Data_Damage_Poise, AttackData->PoiseDamage);
 
+	if (PoiseDamageEffectClass && AttackData->PoiseDamage > 0.f)
+	{
+		PoiseDamageSpecHandle = SourceASC->MakeOutgoingSpec(
+			PoiseDamageEffectClass, GetAbilityLevel(), ContextHandle);
+		if (!PoiseDamageSpecHandle.IsValid())
+		{
+			UE_LOG(LogTemp, Warning, TEXT("%s: Failed to create GameplayEffectSpec for PoiseDamage"), *GetClass()->GetName());
+			return;
+		}
+
+		PoiseDamageSpecHandle.Data->SetSetByCallerMagnitude(TAG_Data_Damage_Poise, AttackData->PoiseDamage);
+	}
+	
 	ActiveTrace = TraceComponent;
 	TraceComponent->OnTraceHit.AddDynamic(this, &UGameplayAbility_MeleeAttack::OnTraceHit);
 
@@ -214,6 +231,7 @@ void UGameplayAbility_MeleeAttack::StopHitTrace()
 	}
 	ActiveTrace.Reset();
 	DamageSpecHandle.Clear();
+	PoiseDamageSpecHandle.Clear();
 }
 
 void UGameplayAbility_MeleeAttack::OnTraceHit(const AActor* HitActor, const FHitResult& HitResult)
@@ -237,4 +255,9 @@ void UGameplayAbility_MeleeAttack::OnTraceHit(const AActor* HitActor, const FHit
 	}
 
 	SourceASC->ApplyGameplayEffectSpecToTarget(*DamageSpecHandle.Data.Get(), TargetASC);
+
+	if (PoiseDamageSpecHandle.IsValid())
+	{
+		SourceASC->ApplyGameplayEffectSpecToTarget(*PoiseDamageSpecHandle.Data.Get(), TargetASC);
+	}
 }

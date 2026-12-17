@@ -19,6 +19,9 @@ protected:
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Combat")
 	TSubclassOf<UGameplayEffect> DamageEffectClass;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Combat")
+	TSubclassOf<UGameplayEffect> PoiseDamageEffectClass;
 	
 	UFUNCTION()
 	void OnMontageCompleted();
@@ -40,6 +43,7 @@ protected:
 		const FGameplayAbilityActivationInfo ActivationInfo) const override;
 private:
 	FGameplayEffectSpecHandle DamageSpecHandle;
+	FGameplayEffectSpecHandle PoiseDamageSpecHandle;
 	TWeakObjectPtr<UMeleeTraceComponent> ActiveTrace;
 
 	UFUNCTION()
