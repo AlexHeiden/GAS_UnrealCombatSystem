@@ -13,4 +13,5 @@ UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Open, "Event.IFrames.Open");
 UE_DEFINE_GAMEPLAY_TAG(TAG_Event_IFrames_Close, "Event.IFrames.Close");
 
 UE_DEFINE_GAMEPLAY_TAG(TAG_Data_Damage_Multiplier, "Data.Damage.Multiplier");
+UE_DEFINE_GAMEPLAY_TAG(TAG_Data_Damage_Poise, "Data.Damage.Poise");
 UE_DEFINE_GAMEPLAY_TAG(TAG_Data_Cost_Stamina, "Data.Cost.Stamina");
