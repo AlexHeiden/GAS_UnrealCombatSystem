@@ -52,4 +52,8 @@ void UPoiseAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallb
 			UE_LOG(LogTemp, Warning, TEXT("Event.Poise.Broken sent"));
 		}
 	}
+	else if (Data.EvaluatedData.Attribute == GetPoiseAttribute())
+	{
+		SetPoise(FMath::Clamp(GetPoise(), 0.f, GetMaxPoise()));
+	}
 }
