@@ -193,6 +193,7 @@ void UGameplayAbility_MeleeAttack::StartHitTrace()
 	}
 
 	DamageSpecHandle.Data->SetSetByCallerMagnitude(TAG_Data_Damage_Multiplier, AttackData->DamageMultiplier);
+	DamageSpecHandle.Data->SetSetByCallerMagnitude(TAG_Data_Damage_Poise, AttackData->PoiseDamage);
 
 	ActiveTrace = TraceComponent;
 	TraceComponent->OnTraceHit.AddDynamic(this, &UGameplayAbility_MeleeAttack::OnTraceHit);

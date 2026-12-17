@@ -2,6 +2,7 @@
 
 #include "AttributeSets/AttackAttributeSet.h"
 #include "AttributeSets/HealthAttributeSet.h"
+#include "AttributeSets/PoiseAttributeSet.h"
 #include "Data/CombatTags.h"
 
 UExecCalc_Damage::UExecCalc_Damage()
@@ -50,4 +51,15 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 			UHealthAttributeSet::GetDamageAttribute(),
 			EGameplayModOp::Additive,
 			Damage));
+
+	UAbilitySystemComponent* TargetASC = ExecutionParams.GetTargetAbilitySystemComponent();
+	if (TargetASC && TargetASC->HasAttributeSetForAttribute(UPoiseAttributeSet::GetIncomingPoiseDamageAttribute()))
+	{
+		const float PoiseDamage = Spec.GetSetByCallerMagnitude(TAG_Data_Damage_Poise, false, 0.f);
+		OutExecutionOutput.AddOutputModifier(
+			FGameplayModifierEvaluatedData(
+				UPoiseAttributeSet::GetIncomingPoiseDamageAttribute(),
+				EGameplayModOp::Additive,
+				PoiseDamage));
+	}
 }
