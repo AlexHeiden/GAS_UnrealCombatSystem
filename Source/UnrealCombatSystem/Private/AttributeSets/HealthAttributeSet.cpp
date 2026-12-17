@@ -50,8 +50,7 @@ void UHealthAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCall
 	if (Data.EvaluatedData.Attribute == GetDamageAttribute())
 	{
 		float ClampedDamage = FMath::Max(GetDamage(), 0.f);
-		SetHealth(FMath::Clamp(
-			GetHealth() - ClampedDamage, 0.f, GetMaxHealth()));
+		SetHealth(FMath::Clamp(GetHealth() - ClampedDamage, 0.f, GetMaxHealth()));
 		SetDamage(0.f);
 	}
 }
