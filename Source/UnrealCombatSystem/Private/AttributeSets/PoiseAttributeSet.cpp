@@ -1,6 +1,7 @@
 ﻿#include "AttributeSets/PoiseAttributeSet.h"
 
 #include "GameplayEffectExtension.h"
+#include "Data/CombatTags.h"
 #include "Net/UnrealNetwork.h"
 
 UPoiseAttributeSet::UPoiseAttributeSet()
@@ -43,13 +44,20 @@ void UPoiseAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCallb
 
 	if (Data.EvaluatedData.Attribute == GetIncomingPoiseDamageAttribute())
 	{
+		const float OldPoise = GetPoise();
 		float ClampedDamage = FMath::Max(GetIncomingPoiseDamage(), 0.f);
 		SetPoise(FMath::Clamp(GetPoise() - ClampedDamage, 0.f, GetMaxPoise()));
 		SetIncomingPoiseDamage(0.f);
 
-		if (GetPoise() <= 0.f)
+		UAbilitySystemComponent& TargetASC = Data.Target;
+		if (GetPoise() <= 0.f && OldPoise > 0.f && !TargetASC.HasMatchingGameplayTag(TAG_State_Staggered))
 		{
-			UE_LOG(LogTemp, Warning, TEXT("Event.Poise.Broken sent"));
+			FGameplayEventData Payload;
+			Payload.EventTag = TAG_Event_Poise_Broken;
+			Payload.Instigator = Data.EffectSpec.GetContext().GetOriginalInstigator();
+			Payload.Target = GetOwningActor();
+			Payload.ContextHandle = Data.EffectSpec.GetContext();
+			TargetASC.HandleGameplayEvent(TAG_Event_Poise_Broken, &Payload);
 		}
 	}
 	else if (Data.EvaluatedData.Attribute == GetPoiseAttribute())
