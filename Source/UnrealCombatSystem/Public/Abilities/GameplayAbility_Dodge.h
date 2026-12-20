@@ -1,10 +1,11 @@
 ﻿#pragma once
+#include "BaseGameplayAbility.h"
 #include "Abilities/GameplayAbility.h"
 #include "Data/AbilityDataAsset.h"
 #include "GameplayAbility_Dodge.generated.h"
 
 UCLASS()
-class UGameplayAbility_Dodge: public UGameplayAbility
+class UGameplayAbility_Dodge: public UBaseGameplayAbility
 {
 	GENERATED_BODY()
 public:
