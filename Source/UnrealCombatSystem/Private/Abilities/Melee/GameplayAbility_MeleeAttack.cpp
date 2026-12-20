@@ -1,4 +1,4 @@
-﻿#include "Abilities/Character/Melee/GameplayAbility_MeleeAttack.h"
+﻿#include "Abilities/Melee/GameplayAbility_MeleeAttack.h"
 
 #include "Data/CombatTags.h"
 #include "GameplayEffects/ExecCalc_Damage.h"
