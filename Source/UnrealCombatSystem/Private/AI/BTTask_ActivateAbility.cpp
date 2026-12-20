@@ -56,7 +56,7 @@ void UBTTask_ActivateAbility::OnTaskFinished(UBehaviorTreeComponent& OwnerComp, 
 
 void UBTTask_ActivateAbility::OnAbilityEnded(const FAbilityEndedData& EndedData)
 {
-	if (!EndedData.AbilityThatEnded || !EndedData.AbilityThatEnded->AbilityTags.HasTag(AbilityTag))
+	if (!EndedData.AbilityThatEnded || !EndedData.AbilityThatEnded->GetAssetTags().HasTag(AbilityTag))
 	{
 		return;
 	}
