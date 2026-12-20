@@ -7,5 +7,5 @@ class UGameplayAbility_Stagger: public UBaseGameplayAbility
 {
 	GENERATED_BODY()
 public:
-	
+	UGameplayAbility_Stagger();
 };
