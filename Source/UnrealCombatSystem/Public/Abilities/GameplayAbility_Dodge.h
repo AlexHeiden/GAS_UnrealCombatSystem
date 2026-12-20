@@ -1,25 +1,18 @@
 ﻿#pragma once
 #include "BaseGameplayAbility.h"
+#include "MontageGameplayAbility.h"
 #include "Abilities/GameplayAbility.h"
 #include "Data/AbilityDataAsset.h"
 #include "GameplayAbility_Dodge.generated.h"
 
 UCLASS()
-class UGameplayAbility_Dodge: public UBaseGameplayAbility
+class UGameplayAbility_Dodge: public UMontageGameplayAbility
 {
 	GENERATED_BODY()
 public:
 	UGameplayAbility_Dodge();
 
 protected:
-	UPROPERTY(EditDefaultsOnly, Category = "Dodge")
-	TObjectPtr<UAbilityDataAsset> DodgeData;
-
-	UFUNCTION()
-	void OnMontageCompleted();
-	UFUNCTION()
-	void OnMontageCancelled();
-
 	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 		const FGameplayAbilityActorInfo* ActorInfo,
 		const FGameplayAbilityActivationInfo ActivationInfo,

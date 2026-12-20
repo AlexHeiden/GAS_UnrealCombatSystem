@@ -11,25 +11,15 @@ UGameplayAbility_Dodge::UGameplayAbility_Dodge()
 	InstancingPolicy = EGameplayAbilityInstancingPolicy::InstancedPerActor;
 }
 
-void UGameplayAbility_Dodge::OnMontageCompleted()
-{
-	EndAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true, false);
-}
-
-void UGameplayAbility_Dodge::OnMontageCancelled()
-{
-	EndAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true, true);
-}
-
 void UGameplayAbility_Dodge::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
                                              const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo,
                                              const FGameplayEventData* TriggerEventData)
 {
 	Super::ActivateAbility(Handle, ActorInfo, ActivationInfo, TriggerEventData);
 
-	if (!DodgeData || !DodgeData->Montage)
+	if (!AbilityData || !AbilityData->Montage)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("%s: DodgeData is invalid"), *GetClass()->GetName());
+		UE_LOG(LogTemp, Warning, TEXT("%s: AbilityData is invalid"), *GetClass()->GetName());
 		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
 		return;
 	}
@@ -90,7 +80,7 @@ void UGameplayAbility_Dodge::ActivateAbility(const FGameplayAbilitySpecHandle Ha
 	UAbilityTask_PlayMontageAndWait* MontageTask = UAbilityTask_PlayMontageAndWait::CreatePlayMontageAndWaitProxy(
 		this,
 		NAME_None,
-		DodgeData->Montage,
+		AbilityData->Montage,
 		1.f,
 		NAME_None,
 		false,
@@ -134,19 +124,19 @@ void UGameplayAbility_Dodge::EndAbility(const FGameplayAbilitySpecHandle Handle,
 bool UGameplayAbility_Dodge::CheckCost(const FGameplayAbilitySpecHandle Handle,
 	const FGameplayAbilityActorInfo* ActorInfo, FGameplayTagContainer* OptionalRelevantTags) const
 {
-	if (!DodgeData || !ActorInfo || !ActorInfo->AbilitySystemComponent.IsValid())
+	if (!AbilityData || !ActorInfo || !ActorInfo->AbilitySystemComponent.IsValid())
 	{
 		return false;
 	}
 
 	const UStaminaAttributeSet* Stamina = ActorInfo->AbilitySystemComponent->GetSet<UStaminaAttributeSet>();
-	return Stamina && Stamina->GetStamina() >= DodgeData->StaminaCost;
+	return Stamina && Stamina->GetStamina() >= AbilityData->StaminaCost;
 }
 
 void UGameplayAbility_Dodge::ApplyCost(const FGameplayAbilitySpecHandle Handle,
 	const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo) const
 {
-	if (!CostGameplayEffectClass || !DodgeData)
+	if (!CostGameplayEffectClass || !AbilityData)
 	{
 		return;
 	}
@@ -158,7 +148,7 @@ void UGameplayAbility_Dodge::ApplyCost(const FGameplayAbilitySpecHandle Handle,
 		return;
 	}
 	
-	Spec.Data->SetSetByCallerMagnitude(TAG_Data_Cost_Stamina, -DodgeData->StaminaCost);
+	Spec.Data->SetSetByCallerMagnitude(TAG_Data_Cost_Stamina, -AbilityData->StaminaCost);
 	ApplyGameplayEffectSpecToOwner(Handle, ActorInfo, ActivationInfo, Spec);
 }
 
