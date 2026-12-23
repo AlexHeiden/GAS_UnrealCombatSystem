@@ -1,6 +1,8 @@
 ﻿#include "AI/EnemyAIController.h"
 
+#include "AbilitySystemGlobals.h"
 #include "BehaviorTree/BlackboardComponent.h"
+#include "Data/CombatTags.h"
 #include "NPC/EnemyCharacter.h"
 
 void AEnemyAIController::OnPossess(APawn* InPawn)
@@ -16,8 +18,23 @@ void AEnemyAIController::OnPossess(APawn* InPawn)
 
 	RunBehaviorTree(Enemy->GetBehaviorTree());
 
-	if (UBlackboardComponent* BlackboardComponent = GetBlackboardComponent())
+	if (UAbilitySystemComponent* ASC = UAbilitySystemGlobals::GetAbilitySystemComponentFromActor(InPawn))
 	{
-		Blackboard->SetValueAsFloat(TEXT("AttackRange"), Enemy->GetAttackRange());
+		ASC->RegisterGameplayTagEvent(TAG_State_Staggered, EGameplayTagEventType::NewOrRemoved)
+			.AddUObject(this, &AEnemyAIController::OnStaggerTagChanged);
 	}
 }
+
+void AEnemyAIController::OnStaggerTagChanged(const FGameplayTag Tag, int32 NewCount)
+{
+	if (UBlackboardComponent* BlackboardComponent = GetBlackboardComponent())
+	{
+		BlackboardComponent->SetValueAsBool(TEXT("bIsStaggered"), NewCount > 0);
+	}
+
+	if (NewCount > 0)
+	{
+		StopMovement();
+	}
+}
+

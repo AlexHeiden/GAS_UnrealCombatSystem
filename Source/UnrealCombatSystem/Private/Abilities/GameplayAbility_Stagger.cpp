@@ -43,11 +43,6 @@ void UGameplayAbility_Stagger::ActivateAbility(const FGameplayAbilitySpecHandle 
 		MoveComp->StopMovementImmediately();
 	}
 
-	if (AAIController* AI = Cast<AAIController>(Character->GetController()))
-	{
-		AI->StopMovement();
-	}
-
 	if (AController* Controller = Character->GetController())
 	{
 		Controller->SetIgnoreMoveInput(true);
